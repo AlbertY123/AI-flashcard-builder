@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Flask App{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Flashcard Builder</h1>
+    <p>Create your own flashcards to help you learn!</p>
+    <form method="post">
+        <label for="topic">Topic:
+            <input type="text" id="topic" name="topic" required>
+        </label>
+        <button type="submit">Create Flashcards</button>
+    </form>
+</div>
+{% endblock %}
+

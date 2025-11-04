@@ -1,0 +1,77 @@
+from flask import Flask, render_template, request, session, redirect
+import requests
+import re
+
+app = Flask(__name__)
+app.secret_key = 'mrgerwing'
+
+def generate_text(prompt: str, model: str = "deepseek-r1:1.5b") -> str:
+    url = "https://mlvoca.com/api/generate"
+    response = requests.post(url, json={
+        "model": model,
+        "prompt": prompt,
+        "stream": False
+    })
+    #Make it send error message if the response is not 200
+    response.raise_for_status()
+    #Debugging
+    print(response.json())
+    #Return the part of the response that is the text
+    return response.json()["response"]
+
+def parse_flashcards(text: str) -> list:
+    #Parse flashcards from LLM response in format: term: definition
+    #Note, I had to use AI to make the regex code in this function.
+    flashcards = []
+    invalid_terms = {'term', 'definition', 'terms', 'definitions', 'concept', 'concepts'}
+    
+    for line in text.strip().split('\n'):
+        line = line.strip()
+        if not line or line.lower().startswith(('create', 'flashcard', 'example', 'format', 'important', 'each')):
+            continue
+        
+        # Match pattern: term: definition (with optional numbering)
+        match = re.match(r'^(?:\d+[\.\)]\s*)?(.+?)[:：]\s*(.+)$', line, re.IGNORECASE)
+        if match:
+            term = match.group(1).strip()
+            definition = match.group(2).strip()
+            
+            term_lower = term.lower()
+            if (term_lower not in invalid_terms and 
+                len(term) > 2 and len(definition) > 10 and
+                not term.startswith('[') and not definition.startswith('[')):
+                flashcards.append({'term': term, 'definition': definition})
+    
+    return flashcards
+
+def generate_flashcards(topic: str, num_flashcards: int = 5) -> list:
+    """Generate flashcards for a given topic"""
+    #Prompt also written by AI, as my prompts were not working. Ironic making AI write AI prompts.
+    prompt = f"""Create {num_flashcards} flashcards about {topic}.
+Format: [concept name]: [explanation]
+One flashcard per line.
+Example:
+Photosynthesis: The process by which plants convert sunlight into energy
+Chlorophyll: The green pigment in plants that captures light energy
+
+Now create {num_flashcards} flashcards about {topic}:"""
+
+    response_text = generate_text(prompt)
+    #Parse the flashcards from the response
+    flashcards = parse_flashcards(response_text)
+    #Return required number of flashcards
+    return flashcards[:num_flashcards]
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    flashcards = []
+    if request.method == 'POST':
+        topic = request.form.get('topic')
+        flashcards = generate_flashcards(topic, num_flashcards=5)
+        session['flashcards'] = flashcards
+    return render_template('start.html', flashcards=flashcards)
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
