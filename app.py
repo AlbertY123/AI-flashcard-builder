@@ -71,6 +71,13 @@ def index():
         session['flashcards'] = flashcards
     return render_template('start.html', flashcards=flashcards)
 
+@app.route('/study')
+def study():
+    flashcards = session.get('flashcards', [])
+    if not flashcards:
+        return redirect('/')
+    return render_template('study.html', flashcards=flashcards)
+
 
 if __name__ == '__main__':
     app.run(debug=True)

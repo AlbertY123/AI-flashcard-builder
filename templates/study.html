@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Study Flashcards{% endblock %}
+
+{% block content %}
+<div class="study-container">
+    <h1>Study Flashcards</h1>
+    <div class="flashcard-controls">
+        <button id="prev-btn" class="nav-btn">← Previous</button>
+        <span id="card-count" class="card-counter">1 / {{ flashcards|length }}</span>
+        <button id="next-btn" class="nav-btn">Next →</button>
+    </div>
+    
+    <div class="flashcard-deck">
+        {% for card in flashcards %}
+        <div class="flashcard-item {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-content">
+                        <h2>{{ card.term }}</h2>
+                        <p class="hint">Click to flip</p>
+                    </div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-content">
+                        <p>{{ card.definition }}</p>
+                        <p class="hint">Click to flip back</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div style="text-align: center;">
+        <a href="{{ url_for('index') }}" class="back-button">← Back to Create</a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/study.js') }}"></script>
+{% endblock %}
+
