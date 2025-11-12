@@ -11,16 +11,14 @@ def generate_text(prompt: str, model: str = "deepseek-r1:1.5b") -> str:
         "model": model,
         "prompt": prompt,
         "stream": False
-    })
+    }, verify=False)
     #Make it send error message if the response is not 200
     response.raise_for_status()
     #Debugging
     print(response.json())
-    #Return the part of the response that is the text
     return response.json()["response"]
 
 def parse_flashcards(text: str) -> list:
-    #Parse flashcards from LLM response in format: term: definition
     #Note, I had to use AI to make the regex code in this function.
     flashcards = []
     invalid_terms = {'term', 'definition', 'terms', 'definitions', 'concept', 'concepts'}
@@ -67,7 +65,12 @@ def index():
     flashcards = []
     if request.method == 'POST':
         topic = request.form.get('topic')
-        flashcards = generate_flashcards(topic, num_flashcards=5)
+        numberflashcards = request.form.get("numberflashcards", "5")
+        try:
+            num_cards = int(numberflashcards)
+        except (ValueError, TypeError):
+            num_cards = 5
+        flashcards = generate_flashcards(topic, num_flashcards=num_cards)
         session['flashcards'] = flashcards
     return render_template('start.html', flashcards=flashcards)
 

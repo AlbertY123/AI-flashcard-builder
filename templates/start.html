@@ -6,21 +6,37 @@
 <div class="hero">
     <h1>Flashcard Builder</h1>
     <p>Create flashcards to get good grades using AI</p>
-    <form method="post">
+    <form method="post" onsubmit="showLoading()">
         <label for="topic">Topic:
             <input type="text" id="topic" name="topic" required>
         </label>
-        <button type="submit">Create Flashcards</button>
+        <label for="num_flashcards">Number of Flashcards:
+            <input type="range" id="num_flashcards" name="numberflashcards" min="1" max="10" value="5" oninput="updateSliderValue(this.value)">
+            <span id="slider-value">5</span>
+        </label>
+        <button type="submit" id="button">Create Flashcards</button>
     </form>
-    
+    <p id="load" style="display: none;">
+        Loading, please wait 20–30 seconds
+    </p>
     {% if flashcards %}
     <div class="flashcards-container">
-        <h2>Generated {{ flashcards|length }} flashcards for your topic of {{ topic }}</h2>
+        <h2>Generated {{ flashcards|length }} flashcards</h2>
         <div style="text-align: center; margin-top: 1rem;">
             <a href="{{ url_for('study') }}" class="study-button">Use Flashcards</a>
         </div>
     </div>
     {% endif %}
 </div>
-{% endblock %}
 
+<script>
+function updateSliderValue(value) {
+    document.getElementById('slider-value').textContent = value;
+}
+
+function showLoading() {
+    const load = document.getElementById('load');
+    load.style.display = 'block';
+}
+</script>
+{% endblock %}

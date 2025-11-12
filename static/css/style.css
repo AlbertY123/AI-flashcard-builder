@@ -5,35 +5,31 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    line-height: 1.6;
-    color: #4E4B5C;
-    background: #FFFEFF;
-    min-height: 100vh;
-    padding: 20px;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    color: #F5F5F5;
+    background: #4e4b5c;
+    padding: 24px;
 }
 
 .hero {
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
-    background: #FFFEFF;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(78, 75, 92, 0.2);
+    padding: 24px;
 }
 
 .hero h1 {
-    font-family: 'Berlin Sans FB', sans-serif;
-    font-weight: 700;
-    color: #3F8EFC;
-    margin-bottom: 0.5rem;
+    font-family: Montserrat, Poppins, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    font-size: 32px;             
+    letter-spacing: 0.02em;
     text-align: center;
 }
 
 .hero p {
+    color: #C9C8D4;
     text-align: center;
-    color: #4E4B5C;
-    margin-bottom: 2rem;
+    margin: 8px 0 24px;
 }
 
 form {
@@ -45,90 +41,90 @@ form {
 
 label {
     font-weight: 500;
-    color: #4E4B5C;
+    color: #C9C8D4;
 }
 
-input[type="text"] {
+input {
     width: 100%;
     padding: 12px;
-    border: 2px solid #4E4B5C;
-    border-radius: 8px;
+    border: 1px solid rgba(245,245,245,0.08);
+    border-radius: 6px;
     font-size: 16px;
-    transition: border-color 0.3s;
-    background: #FFFEFF;
-    color: #4E4B5C;
+    background: rgba(255,255,255,0.02);
+    color: #F5F5F5;
 }
 
-input[type="text"]:focus {
+input:focus {
     outline: none;
-    border-color: #3F8EFC;
 }
 
-button {
-    padding: 12px 24px;
-    background: #3F8EFC;
-    color: #FFFEFF;
+input[type="range"] {
+    width: 100%;
+    margin: 10px 0;
+}
+
+#slider-value {
+    font-weight: 600;
+    color: #00bcd4;
+    margin-left: 8px;
+}
+button, .study-button {
+    padding: 12px 20px;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: 6px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    background: #00bcd4;
+    color: #1a1a1a;    
+    transition-duration: 0.2s;          
+}
+button:hover{
+    box-shadow: 2px 2px 1px 1px #08c9e2;
 }
 
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(63, 142, 252, 0.4);
-}
-
-button:active {
-    transform: translateY(0);
+button:focus,
+.study-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,188,212,0.16);
 }
 
 .flashcards-container {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 2px solid #4E4B5C;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(245,245,245,0.08);
 }
 
 .flashcards-container h2 {
-    font-family: 'Berlin Sans FB', sans-serif;
-    font-weight: 700;
-    color: #3F8EFC;
-    margin-bottom: 1.5rem;
+    font-family: Montserrat, Poppins, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    color: #F5F5F5;
+    margin-bottom: 16px;
     text-align: center;
 }
-
 .flashcard {
-    background: #FFFEFF;
-    border-left: 4px solid #3F8EFC;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.03);
+    padding: 24px;
+    margin-bottom: 16px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(78, 75, 92, 0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.flashcard:hover {
-    transform: translateX(5px);
-    box-shadow: 0 4px 12px rgba(78, 75, 92, 0.15);
 }
 
 .flashcard-term {
-    font-size: 1.2rem;
-    color: #3F8EFC;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #4E4B5C;
+    font-family: Montserrat, Poppins, "Segoe UI", Roboto, sans-serif;
+    font-size: 18px;
+    color: #F5F5F5;
+    margin-bottom: 8px;
 }
 
 .flashcard-definition {
-    color: #4E4B5C;
-    font-size: 1rem;
+    color: #C9C8D4;
+    font-size: 16px;
     line-height: 1.6;
 }
 
-/* Study Page Styles */
 .study-container {
     max-width: 900px;
     margin: 0 auto;
@@ -136,35 +132,38 @@ button:active {
 }
 
 .study-container h1 {
-    font-family: 'Berlin Sans FB', sans-serif;
-    font-weight: 700;
-    color: #3F8EFC;
+    font-family: Montserrat, Poppins, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    color: #F5F5F5;
     text-align: center;
-    margin-bottom: 2rem;
-    text-shadow: 0 2px 4px rgba(78, 75, 92, 0.2);
+    margin-bottom: 24px;
+}
+label[for="num_flashcards"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .flashcard-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2rem;
-    background: #FFFEFF;
-    padding: 1rem 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(78, 75, 92, 0.1);
+    margin-bottom: 24px;
+    padding: 12px;
+    border: 1px solid rgba(245,245,245,0.08);
+    border-radius: 8px;
 }
 
 .nav-btn {
     padding: 10px 20px;
-    background: #3F8EFC;
-    color: #FFFEFF;
+    background: #00bcd4;
+    color: #1a1a1a;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
 }
 
 .nav-btn:hover:not(:disabled) {
@@ -179,8 +178,8 @@ button:active {
 
 .card-counter {
     font-weight: 600;
-    color: #3F8EFC;
-    font-size: 1.1rem;
+    color: #C9C8D4;
+    font-size: 13px;
 }
 
 .flashcard-deck {
@@ -233,14 +232,15 @@ button:active {
 }
 
 .flashcard-front {
-    background: #3F8EFC;
-    color: #FFFEFF;
+    background: #00bcd4;
+    color: #1a1a1a;
 }
 
 .flashcard-back {
-    background: #FFFEFF;
-    color: #4E4B5C;
+    background: transparent;
+    color: #F5F5F5;
     transform: rotateY(180deg);
+    border: 1px solid rgba(245,245,245,0.08);
 }
 
 .flashcard-content {
@@ -249,17 +249,15 @@ button:active {
 }
 
 .flashcard-content h2 {
-    font-family: 'Berlin Sans FB', sans-serif;
-    font-weight: 700;
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    word-wrap: break-word;
+    font-family: Montserrat, Poppins, "Segoe UI", Roboto, sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 8px;
 }
 
 .flashcard-content p {
-    font-size: 1.3rem;
-    line-height: 1.8;
-    word-wrap: break-word;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 .flashcard-content .hint {
@@ -268,41 +266,14 @@ button:active {
     margin-top: 2rem;
     font-style: italic;
 }
-
 .study-button {
-    display: inline-block;
-    padding: 12px 24px;
-    background: #3F8EFC;
-    color: #FFFEFF;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    text-align: center;
-    margin-top: 1rem;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.study-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(63, 142, 252, 0.4);
+    background: #00bcd4;
+    color: #1a1a1a;
+    border: none;
 }
 
 .back-button {
-    display: inline-block;
-    padding: 10px 20px;
-    background: #FFFEFF;
-    color: #3F8EFC;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(78, 75, 92, 0.1);
+    background: transparent;
+    color: #F5F5F5;
+    border: 1px solid rgba(245,245,245,0.08);
 }
-
-.back-button:hover {
-    background: #F7CB15;
-    color: #4E4B5C;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(78, 75, 92, 0.15);
-}
-
