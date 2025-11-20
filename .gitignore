@@ -1,3 +1,7 @@
+#Normal gitignore template I found
+
+
+
 # Python
 __pycache__/
 *.py[cod]

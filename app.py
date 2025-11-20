@@ -5,6 +5,7 @@ import re
 app = Flask(__name__)
 app.secret_key = 'mrgerwing'
 
+# The function that calls LLM Model, returning LLM Output. Takes in STR Obj with prompt and model (Function from MLVoca Documentation)
 def generate_text(prompt: str, model: str = "deepseek-r1:1.5b") -> str:
     url = "https://mlvoca.com/api/generate"
     response = requests.post(url, json={
@@ -18,6 +19,7 @@ def generate_text(prompt: str, model: str = "deepseek-r1:1.5b") -> str:
     print(response.json())
     return response.json()["response"]
 
+#Parse function to extract critical info from the LLM output
 def parse_flashcards(text: str) -> list:
     #Note, I had to use AI to make the regex code in this function.
     flashcards = []
@@ -42,9 +44,9 @@ def parse_flashcards(text: str) -> list:
     
     return flashcards
 
+#Utilise previous generate_text func. to generate flashcareds
 def generate_flashcards(topic: str, num_flashcards: int = 5) -> list:
     """Generate flashcards for a given topic"""
-    #Prompt also written by AI, as my prompts were not working. Ironic making AI write AI prompts.
     prompt = f"""Create {num_flashcards} flashcards about {topic}.
 Format: [concept name]: [explanation]
 One flashcard per line.
@@ -57,7 +59,7 @@ Now create {num_flashcards} flashcards about {topic}:"""
     response_text = generate_text(prompt)
     #Parse the flashcards from the response
     flashcards = parse_flashcards(response_text)
-    #Return required number of flashcards
+    #Return required number of flashcards in case LLM generated extra
     return flashcards[:num_flashcards]
 
 @app.route('/', methods=['GET', 'POST'])
@@ -66,10 +68,7 @@ def index():
     if request.method == 'POST':
         topic = request.form.get('topic')
         numberflashcards = request.form.get("numberflashcards", "5")
-        try:
-            num_cards = int(numberflashcards)
-        except (ValueError, TypeError):
-            num_cards = 5
+        num_cards = int(numberflashcards)
         flashcards = generate_flashcards(topic, num_flashcards=num_cards)
         session['flashcards'] = flashcards
     return render_template('start.html', flashcards=flashcards)
